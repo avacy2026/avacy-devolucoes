@@ -74,6 +74,9 @@ th.n{text-align:right}
 .st-completo{background:rgba(16,185,129,.12);color:#6EE7B7;border-color:rgba(16,185,129,.4)}
 .org{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px}
 .org-Martins{background:rgba(13,148,136,.15);color:var(--teal-light)}
+.cd{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;letter-spacing:.03em}
+.cd-MT{background:rgba(245,158,11,.14);color:#FCD34D}
+.cd-GRU{background:rgba(59,130,246,.16);color:#93C5FD}
 .org-Avacy{background:rgba(124,58,237,.18);color:var(--roxo-light)}
 .cp{border:0;background:none;cursor:pointer;color:var(--dim);font-size:12px;padding:2px 4px;border-radius:4px;transition:all .15s}
 .cp:hover{color:var(--roxo-light);background:rgba(124,58,237,.1)}
@@ -167,6 +170,7 @@ h4:first-child{margin-top:0}
     <div class="f"><label>Vendedor</label><select id="fVend"></select></div>
     <div class="f"><label>Status</label><select id="fStatus"></select></div>
     <div class="f" id="wMotivo"><label>Motivo</label><select id="fMotivo"></select></div>
+    <div class="f" id="wCd"><label>CD</label><select id="fCd"><option value="">Todos</option><option value="MT">MT · Matriz</option><option value="GRU">GRU · Guarulhos</option><option value="_vazio">(sem CD)</option></select></div>
     <div class="f" id="wTipo"><label>Tipo</label><select id="fTipo"><option value="">Todos</option><option>Desconto</option><option>NCC</option><option>NCC Manual</option><option>Abatimento</option><option>Ressarcimento</option></select></div>
     <div class="f" id="wTransp"><label>Transportadora</label><select id="fTransp"></select></div>
     <div class="f"><label id="lDe">De</label><input type="date" id="fDe"></div>
@@ -281,6 +285,7 @@ const TABS = {
     cols: [
       {h:'Status', k:'status', v:r => badge(r)},
       {h:'Origem', k:'origem', v:r => `<span class="org org-${r.origem}">${esc(r.origem)}</span>${r.origem === 'Avacy' ? `<div class="sub">${esc(r.vendedor||'')}</div>` : ''}`},
+      {h:'CD', k:'cd_origem', v:r => r.cd_origem ? `<span class="cd cd-${r.cd_origem}">${r.cd_origem}</span>` : (r.cd_obrigatorio === false ? '<span class="sub">—</span>' : MISS)},
       {h:'Transp.', k:'transportadora', v:r => esc(r.transportadora) || MISS},
       {h:'Cliente', k:'cliente', v:r => `<div class="clip2">${esc(r.cliente) || MISS}</div><div class="sub nw">${esc(maskCnpj(r.cnpj))}</div>`},
       {h:'NF', k:'nf', v:r => `<span class="mono nw">${esc(r.nf)}${copyBtn(r.nf)}</span>`},
@@ -298,6 +303,7 @@ const TABS = {
     secoes: [
       ['Da nota fiscal', [
         {k:'origem', l:'Origem', t:'origem'}, {k:'vendedor', l:'Vendedor', t:'vend'},
+        {k:'cd_origem', l:'CD de origem (MT ou GRU)', reqIf: r => r.cd_obrigatorio !== false, t:'cd'},
         {k:'nf', l:'Nota fiscal', req:1}, {k:'transportadora', l:'Transportadora', req:1, t:'transp'},
         {k:'cliente', l:'Cliente (razão social)', req:1, full:1}, {k:'cnpj', l:'CNPJ', req:1, t:'cnpj'},
         {k:'uf', l:'UF', req:1, t:'uf'}, {k:'valor_nf', l:'Valor da NF', t:'num'}, {k:'cep', l:'CEP', t:'cep'},
@@ -314,7 +320,7 @@ const TABS = {
       ['TRANSP.', r => r.transportadora], ['CLIENTE', r => r.cliente], ['CNPJ', r => r.cnpj], ['NF', r => r.nf], ['NFD', r => r.nfd],
       ['QTD VOL', r => r.volumes], ['UF', r => r.uf], ['VALOR NFD', r => csvNum(r.valor_nfd)], ['DATA DEV', r => brDate(r.data_devolucao)],
       ['FRETE IDA', r => r.frete_ida_sem ? '-' : csvNum(r.frete_ida)], ['FRETE REVERSO', r => r.frete_reverso_sem ? '-' : csvNum(r.frete_reverso)],
-      ['MOTIVO', r => r.motivo], ['OCORRÊNCIA', r => r.ocorrencia], ['PEDIDO', r => r.pedido],
+      ['MOTIVO', r => r.motivo], ['OCORRÊNCIA', r => r.ocorrencia], ['PEDIDO', r => r.pedido], ['CD', r => r.cd_origem],
     ],
     kpis: rows => [
       ['Devoluções', rows.length], ['Valor devolvido', brl(sum(rows, 'valor_nfd'))],
@@ -323,7 +329,7 @@ const TABS = {
     doXml: x => {
       const r = base(x);
       Object.assign(r, { uf: x.uf, cep: x.cep, transportadora: transpCurta(x.transp), chave_nfe: x.chave,
-        pedido: x.origem === 'Martins' ? x.pedidoMts : x.pedidoAvacy });
+        pedido: x.origem === 'Martins' ? x.pedidoMts : x.pedidoAvacy, cd_origem: x.cd });
       if(x.origem === 'Martins'){ r.valor_nfd = x.vNF; r.volumes = x.qVol; }   // Martins: devolução sempre total
       return r;
     },
@@ -490,7 +496,7 @@ function statusMatch(r, f){
 }
 // campos que cada tabela realmente tem (o que vai para o banco)
 const COLS_DB = {
-  dev: ['origem','vendedor','transportadora','cliente','cnpj','nf','uf','cep','valor_nf','chave_nfe','nfd','volumes','valor_nfd','data_devolucao','frete_ida','frete_ida_sem','frete_reverso','frete_reverso_sem','motivo','ocorrencia','pedido'],
+  dev: ['origem','vendedor','transportadora','cliente','cnpj','nf','uf','cep','valor_nf','chave_nfe','nfd','volumes','valor_nfd','data_devolucao','frete_ida','frete_ida_sem','frete_reverso','frete_reverso_sem','motivo','ocorrencia','pedido','cd_origem'],
   adi: ['origem','vendedor','cliente','cnpj','nf','valor_nf','transportadora','cep','valor_frete','frete_sem','valor_adicional','data_autorizacao','motivo'],
   des: ['origem','vendedor','tipo','pedido','nf','codigo_cliente','motivo','valor','data_autorizacao','ocorrencia'],
   col: ['origem','vendedor','nf','cnpj','cliente','nfd','transp_ida','transp_coleta','motivo','ocorrencia','protocolo','forma_pagamento','data_abertura','data_coleta','chave_nfe','resposta','data_resposta','data_prevista'],
@@ -534,7 +540,7 @@ async function loadMotivos(){
 }
 
 // ---------- filtros ----------
-const F = () => ({ busca: $('#fBusca').value.trim().toLowerCase(), origem: $('#fOrigem').value, vend: $('#fVend').value, status: $('#fStatus').value,
+const F = () => ({ cd: $('#fCd').value, busca: $('#fBusca').value.trim().toLowerCase(), origem: $('#fOrigem').value, vend: $('#fVend').value, status: $('#fStatus').value,
                    motivo: $('#fMotivo').value, tipo: $('#fTipo').value, transp: $('#fTransp').value, de: $('#fDe').value, ate: $('#fAte').value });
 function filtered(){
   const cfg = TABS[S.tab], f = F(), rows = S.data[S.tab] || [];
@@ -545,6 +551,7 @@ function filtered(){
     if(f.status && !statusMatch(r, f.status)) return false;
     if(f.motivo && S.tab !== 'adi' && (f.motivo === '__vazio' ? r.motivo : r.motivo !== f.motivo)) return false;
     if(f.tipo && S.tab === 'des' && r.tipo !== f.tipo) return false;
+    if(f.cd && S.tab === 'dev' && (f.cd === '_vazio' ? r.cd_origem : r.cd_origem !== f.cd)) return false;
     if(f.transp && S.tab !== 'des' && (r[cfg.transpKey || 'transportadora'] || '') !== f.transp) return false;
     const d = r[cfg.dataKey];
     if(f.de && (!d || d < f.de)) return false;
@@ -622,6 +629,7 @@ function setupTabUI(){
   $('#lDe').textContent = cfg.lblData + ' de';
   $('#wMotivo').style.display = S.tab === 'adi' ? 'none' : '';
   $('#wTipo').style.display = S.tab === 'des' ? '' : 'none';
+  $('#wCd').style.display = S.tab === 'dev' ? '' : 'none';
   $('#wTransp').style.display = S.tab === 'des' ? 'none' : '';
   $('#upTitle').textContent = cfg.novo.replace('+ ', '');
   const so = STATUS_OPTS[S.tab] || STATUS_OPTS._;
@@ -633,6 +641,25 @@ async function showTab(tab){
   ['#fMotivo','#fTipo','#fTransp','#fStatus'].forEach(id => $(id).value = '');
   await load(tab);
   refreshFilterOptions(); render();
+  if(tab === 'dev' && !S.cdAuto){ S.cdAuto = true; autoCdDosXmls(); }
+}
+// Devoluções antigas sem CD, mas com XML guardado: lê o XML e preenche MT/GRU sozinho (uma vez por abertura do sistema)
+async function autoCdDosXmls(){
+  const alvo = (S.data.dev || []).filter(r => !r.cd_origem && ((S.xmls.dev || {})[r.id] || []).length);
+  let n = 0;
+  for(const r of alvo){
+    try {
+      const xm = S.xmls.dev[r.id][0];
+      const { data: blob, error } = await sb.storage.from(BUCKET).download(xm.caminho);
+      if(error) continue;
+      const cd = parseNFe(await blob.text()).cd;
+      if(!cd) continue;
+      S.mute = Date.now() + 4000;
+      const up = await sb.from(T('devolucoes')).update({ cd_origem: cd }).eq('id', r.id).is('cd_origem', null).select().single();
+      if(!up.error && up.data){ upsertLocal(up.data, 'dev'); n++; }
+    } catch(e){ console.warn('CD automático:', e); }
+  }
+  if(n){ if(S.tab === 'dev') render(); toast(`CD de origem preenchido em ${n} devolução(ões) a partir dos XMLs guardados.`, 'ok'); }
 }
 
 // ---------- drawer (ver / editar) ----------
@@ -659,6 +686,7 @@ function fieldHTML(f, r){
       const ops = S.motivos.filter(m => m.ativo || m.nome === v).map(m => m.nome);
       input = `<select id="${id}"><option value="">Escolha…</option>${ops.map(o => `<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>`; break;
     }
+    case 'cd': input = `<select id="${id}"><option value="">Escolha…</option><option value="MT" ${v==='MT'?'selected':''}>MT · Matriz</option><option value="GRU" ${v==='GRU'?'selected':''}>GRU · Guarulhos</option></select>`; break;
     case 'sel': input = `<select id="${id}"><option value="">Escolha…</option>${f.opts.map(o => `<option ${o===v?'selected':''}>${o}</option>`).join('')}</select>`; break;
     case 'resposta': input = `<select id="${id}"><option value="">Aguardando resposta</option><option value="aceita" ${v==='aceita'?'selected':''}>Aceita (vai coletar)</option><option value="recusada" ${v==='recusada'?'selected':''}>Recusada</option></select>`; break;
     case 'motivoCol': {
@@ -670,7 +698,7 @@ function fieldHTML(f, r){
   }
   let hint = '';
   if(f.hint === 'avacyParcial') hint = `<div class="ref" data-hint="${f.k}"></div>`;
-  return `<div class="f ${f.full ? 'full' : ''} ${f.req ? 'req' : ''}" data-f="${f.k}">${f.l ? `<label for="${id}">${f.l}</label>` : ''}${input}${hint}</div>`;
+  return `<div class="f ${f.full ? 'full' : ''} ${(f.req || (f.reqIf && f.reqIf(r))) ? 'req' : ''}" data-f="${f.k}">${f.l ? `<label for="${id}">${f.l}</label>` : ''}${input}${hint}</div>`;
 }
 function openDrawer(r, isNew=false){
   const cfg = TABS[S.tab];
@@ -998,6 +1026,10 @@ function parseNFe(text){
   const vols = transp ? [...transp.getElementsByTagNameNS('*', 'vol')] : [];
   const qVol = vols.reduce((a, v) => a + (parseInt(tx(v, 'qVol')) || 0), 0) || null;
   const cpl = tx(inf, 'infCpl') || '';
+  // CD de origem: "VENDA DE MERC. ADQUIR. TERC. NÃO DEVA POR ELE TRANSITAR" (ou endereço de Guarulhos nas observações) = GRU; "VENDA DE MERCADORIA" = MT
+  const semAc = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+  const natOp = semAc(tx(ide, 'natOp')), cplN = semAc(cpl);
+  const cd = /TERC|TRANSITAR/.test(natOp) || /GUARULHOS|PRESIDENTE DUTRA/.test(cplN) ? 'GRU' : /VENDA/.test(natOp) ? 'MT' : null;
   // forma de pagamento: o texto "Forma Pagto:" das observações é o confiável (o código tPag do ERP vem sempre 01)
   const fpTxt = ((cpl.match(/Forma\s*Pagto\s*:\s*([^,;\n]+)/i) || [])[1] || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
   const tPag = tx(inf, 'tPag');
@@ -1013,7 +1045,7 @@ function parseNFe(text){
     uf: tx(ender, 'UF'), cep: tx(ender, 'CEP'), vNF: vNF ? Number(vNF) : null,
     transp: tx(one(transp, 'transporta'), 'xNome'), qVol,
     vendedor, origem: vendedor === 'MARTINS' ? 'Martins' : 'Avacy', pedidoMts, pedidoAvacy,
-    chave: (inf.getAttribute('Id') || '').replace(/^NFe/, '') || null, formaPag,
+    chave: (inf.getAttribute('Id') || '').replace(/^NFe/, '') || null, formaPag, cd,
     emit: tx(one(inf, 'emit'), 'xNome'),
   };
 }
@@ -1110,7 +1142,7 @@ function realtime(){
 // ---------- eventos ----------
 $('#tabs').onclick = e => { const b = e.target.closest('button'); if(b) showTab(b.dataset.tab); };
 ['#fBusca'].forEach(id => $(id).oninput = render);
-['#fOrigem','#fVend','#fStatus','#fMotivo','#fTipo','#fTransp','#fDe','#fAte'].forEach(id => $(id).onchange = render);
+['#fCd','#fOrigem','#fVend','#fStatus','#fMotivo','#fTipo','#fTransp','#fDe','#fAte'].forEach(id => $(id).onchange = render);
 $('#btnLimpar').onclick = () => { $$('#bar input, #bar select').forEach(el => el.value = ''); S.sort[S.tab] = null; render(); };
 $('#thead').onclick = e => {
   const th = e.target.closest('th'); if(!th) return;
