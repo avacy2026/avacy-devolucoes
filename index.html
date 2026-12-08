@@ -143,6 +143,68 @@ h4:first-child{margin-top:0}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--card2);border:1px solid var(--line);color:var(--ink);padding:11px 18px;border-radius:10px;z-index:80;display:none;max-width:90%;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .toast.ok{border-color:rgba(16,185,129,.5);color:var(--ok)}.toast.bad{border-color:rgba(239,68,68,.5);color:var(--bad)}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+/* ---------- dashboard ---------- */
+#dash{display:none}
+body.is-dash #dash{display:block}
+body.is-dash #kpis,body.is-dash #bar,body.is-dash #count,body.is-dash .tablewrap{display:none}
+.dashbar{position:sticky;top:64px;z-index:20;display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;background:var(--card);padding:14px 16px;border-radius:var(--r);border:1px solid var(--line);margin-bottom:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chipb{font:600 12px 'Inter',sans-serif;padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card2);color:var(--mute);cursor:pointer}
+.chipb:hover{color:var(--ink);border-color:var(--roxo-light)}
+.chipb.on{background:linear-gradient(135deg,var(--roxo-dark),var(--roxo));color:#fff;border-color:transparent}
+.dsec{display:flex;align-items:baseline;gap:12px;margin:28px 2px 12px}
+.dsec h2{margin:0;font-size:18px;font-weight:700}
+.dnote{font-size:12px;color:var(--amber)}
+.dtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}
+.dtiles.in{grid-template-columns:1fr 1fr;margin:0}
+.dt{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.dt .k{font-size:11px;color:var(--mute);text-transform:uppercase;font-weight:600;letter-spacing:.05em}
+.dt .v{font-size:24px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.dt .s{font-size:12px;color:var(--mute);margin-top:4px}
+.dt.hero{background:linear-gradient(135deg,rgba(124,58,237,.22),rgba(13,148,136,.12));border-color:rgba(167,139,250,.45)}
+.dt.hero .v{font-size:26px;white-space:nowrap}
+.dt .s.bad{color:#FCA5A5}
+.dt.warn .v{color:var(--amber)}.dt.bad .v{color:#FCA5A5}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.dc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;min-width:0}
+.dc.wide{margin-bottom:12px}
+.dc h3{margin:0;font-size:14px;font-weight:700}
+.dsub{margin:4px 0 14px;font-size:12px;color:var(--mute)}
+.dsub b{color:var(--ink)}
+.dempty{color:var(--dim);font-size:13px;padding:18px 0;text-align:center}
+.hb{display:flex;flex-direction:column;gap:7px}
+.hr{display:grid;grid-template-columns:minmax(90px,34%) 1fr auto;gap:10px;align-items:center;font-size:13px;padding:2px 0;cursor:default}
+.hr:hover .hl{color:var(--ink)}
+.hl{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ht{height:10px;background:rgba(61,54,96,.35);border-radius:0 4px 4px 0;overflow:hidden;flex:1}
+.hf{height:100%;border-radius:0 4px 4px 0}
+.hv{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;min-width:70px}
+.hv span{display:block;font-size:11px;color:var(--dim)}
+.hr2{grid-template-columns:minmax(90px,34%) 1fr}
+.ht2{display:flex;flex-direction:column;gap:3px}
+.ht2 .ln{display:flex;align-items:center;gap:8px}
+.ht2 b{font-weight:500;font-size:12px;min-width:28px;font-variant-numeric:tabular-nums}
+.dleg{display:flex;gap:16px;font-size:12px;color:var(--mute);margin:-6px 0 12px}
+.dleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.vb{display:flex;align-items:flex-end;gap:6px;height:200px;padding-top:6px}
+.vc{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;min-width:0;cursor:default}
+.vv{font-size:11px;color:var(--ink);height:16px;font-variant-numeric:tabular-nums}
+.vt{flex:1;width:100%;max-width:38px;display:flex;align-items:flex-end;border-bottom:1px solid var(--line)}
+.vf{width:100%;background:#8B5CF6;border-radius:4px 4px 0 0}
+.vc:hover .vf{filter:brightness(1.25)}
+.vl{font-size:11px;color:var(--mute);margin-top:6px;white-space:nowrap}
+.dtw{overflow:auto;max-height:420px}
+.dtab{width:100%;min-width:0;border-collapse:collapse;font-size:13px}
+.dtab th{position:sticky;top:0;background:var(--card2);font-size:11px;text-transform:uppercase;color:var(--mute);padding:8px 10px;text-align:left;letter-spacing:.04em;cursor:default;white-space:nowrap}
+.dtab th.n,.dtab td.n,.dtab td.hm{text-align:right;font-variant-numeric:tabular-nums}
+.dtab td{padding:7px 10px;border-bottom:1px solid rgba(61,54,96,.45);cursor:default}
+.dtab tbody tr:hover{background:transparent}
+.clip1{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.worst{color:#FCA5A5}
+#dtip{position:fixed;z-index:90;display:none;pointer-events:none;background:#0B0A14;border:1px solid var(--line);color:var(--ink);font-size:12px;padding:7px 10px;border-radius:8px;max-width:340px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+@media(max-width:1000px){.dgrid{grid-template-columns:1fr}}
+body{overflow-x:hidden}
+@media(max-width:640px){.tabs{flex-wrap:wrap}.dashbar{position:static}.dt.hero .v{font-size:22px}.hr{grid-template-columns:minmax(70px,30%) 1fr auto}}
 @media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.kpi .v{font-size:17px}header{padding:10px 16px}main{padding:16px}.grid2{grid-template-columns:1fr}.tablewrap{max-height:none}}
 </style>
@@ -156,6 +218,7 @@ h4:first-child{margin-top:0}
     <button data-tab="adi">Adicional</button>
     <button data-tab="des">Descontos</button>
     <button data-tab="col">Coleta</button>
+    <button data-tab="dash">📊 Dashboard</button>
   </div>
 </header>
 
@@ -183,7 +246,20 @@ h4:first-child{margin-top:0}
 
   <div class="count" id="count"></div>
   <div class="tablewrap"><table><thead id="thead"></thead><tbody id="rows"></tbody></table></div>
+
+  <div id="dash">
+    <div class="dashbar" id="dashBar">
+      <div class="f"><label>Período</label><div class="chips"><button class="chipb" data-p="mes">Este mês</button><button class="chipb" data-p="tri">Últimos 3 meses</button><button class="chipb" data-p="ano">Este ano</button><button class="chipb on" data-p="tudo">Tudo</button></div></div>
+      <div class="f"><label>De</label><input type="date" id="dDe"></div>
+      <div class="f"><label>Até</label><input type="date" id="dAte"></div>
+      <div class="f"><label>Origem</label><select id="dOrig"><option value="">Todas</option><option>Martins</option><option>Avacy</option></select></div>
+      <div class="f"><label>CD</label><select id="dCd"><option value="">Todos</option><option value="MT">MT · Matriz</option><option value="GRU">GRU · Guarulhos</option><option value="_vazio">(sem CD)</option></select></div>
+      <div class="f"><label>Vendedor</label><select id="dVend"><option value="">Todos</option></select></div>
+    </div>
+    <div id="dashBody"></div>
+  </div>
 </main>
+<div id="dtip"></div>
 
 <div class="overlay" id="ov"></div>
 <aside class="drawer" id="drawer">
@@ -506,7 +582,7 @@ const sum = (rows, k) => rows.reduce((a, r) => a + (Number(r[k]) || 0), 0);
 const csvNum = v => v == null ? '' : Number(v).toFixed(2).replace('.', ',');
 
 // ---------- estado ----------
-const S = { reag: {}, xmls: {}, xmlPend: [], anexos: {}, fila: [], cfAction: null, tab: ['dev','adi','des','col'].includes(ls.get('dev_tab')) ? ls.get('dev_tab') : 'dev', data: {dev:null, adi:null, des:null, col:null},
+const S = { reag: {}, xmls: {}, xmlPend: [], anexos: {}, fila: [], cfAction: null, tab: ['dev','adi','des','col','dash'].includes(ls.get('dev_tab')) ? ls.get('dev_tab') : 'dev', data: {dev:null, adi:null, des:null, col:null},
             motivos: [], sort: {}, open: null, isNew: false, mute: 0 };
 
 // ---------- toast ----------
@@ -636,6 +712,8 @@ function setupTabUI(){
   $('#fStatus').innerHTML = '<option value="">Todos</option>' + so.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
 }
 async function showTab(tab){
+  if(tab === 'dash') return showDash();
+  document.body.classList.remove('is-dash');
   S.tab = tab; ls.set('dev_tab', tab);
   setupTabUI();
   ['#fMotivo','#fTipo','#fTransp','#fStatus'].forEach(id => $(id).value = '');
@@ -1133,14 +1211,14 @@ function realtime(){
   ['dev','adi','des','col'].forEach(tab => ch.on('postgres_changes', {event:'*', schema:'public', table: T(TABS[tab].tabela)}, () => {
     if(Date.now() < S.mute) return;
     S.stale = S.stale || new Set(); S.stale.add(tab);
-    if(tab === S.tab) $('#banner').classList.add('show');
+    if(tab === S.tab || S.tab === 'dash') $('#banner').classList.add('show');
     else S.data[tab] = null; // recarrega quando abrir a aba
   }));
   ch.subscribe();
 }
 
 // ---------- eventos ----------
-$('#tabs').onclick = e => { const b = e.target.closest('button'); if(b) showTab(b.dataset.tab); };
+$('#tabs').onclick = e => { const b = e.target.closest('button'); if(!b) return; b.dataset.tab === 'dash' ? showDash() : showTab(b.dataset.tab); };
 ['#fBusca'].forEach(id => $(id).oninput = render);
 ['#fCd','#fOrigem','#fVend','#fStatus','#fMotivo','#fTipo','#fTransp','#fDe','#fAte'].forEach(id => $(id).onchange = render);
 $('#btnLimpar').onclick = () => { $$('#bar input, #bar select').forEach(el => el.value = ''); S.sort[S.tab] = null; render(); };
@@ -1175,11 +1253,308 @@ $('#dConf').onclick = () => {
 $('#dReabrir').onclick = () => { $('#e_data_coleta').value = ''; save(); }; $('#dDel').onclick = askDelete;
 $('#cfNo').onclick = () => $('#cfModal').classList.remove('show'); $('#cfYes').onclick = () => S.cfAction && S.cfAction();
 $('#btnCsv').onclick = baixarCsv;
-$('#banner').onclick = async () => { $('#banner').classList.remove('show'); await load(S.tab, true); refreshFilterOptions(); render(); };
+$('#banner').onclick = async () => { $('#banner').classList.remove('show'); if(S.tab === 'dash') return showDash(true); await load(S.tab, true); refreshFilterOptions(); render(); };
 document.addEventListener('keydown', e => {
   if(e.key === 'Escape'){ if($('#cfModal').classList.contains('show')) $('#cfModal').classList.remove('show'); else if($('#upModal').classList.contains('show')) $('#upModal').classList.remove('show'); else closeDrawer(); }
   if(e.key === 's' && (e.ctrlKey || e.metaKey) && S.open){ e.preventDefault(); save(); }
 });
+
+// =====================================================================
+// ---------- DASHBOARD ----------
+// Só lê os dados já carregados das 4 abas. Nada é gravado.
+// =====================================================================
+const DC = { a: '#8B5CF6', b: '#0EA594' };   // série 1 / série 2 (validadas no fundo escuro)
+const D = { f: { de: '', ate: '', origem: '', cd: '', vend: '' } };
+const dkey = { dev: 'data_devolucao', adi: 'data_autorizacao', des: 'data_autorizacao', col: 'data_abertura' };
+const pct = (a, b) => b ? Math.round(a / b * 1000) / 10 : 0;
+const fmtPct = v => (Math.round(v * 10) / 10).toLocaleString('pt-BR') + '%';
+const fmtN = v => Number(v || 0).toLocaleString('pt-BR');
+const fmtR = v => brl(v || 0);
+const fmtDias = v => v == null || isNaN(v) ? '—' : (Math.round(v * 10) / 10).toLocaleString('pt-BR') + ' d';
+const MESES_PT = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const mesLabel = ym => { const [y, m] = ym.split('-'); return `${MESES_PT[+m - 1]}/${y.slice(2)}`; };
+const normTxt = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim().toUpperCase();
+function group(rows, keyFn){ const m = new Map(); rows.forEach(r => { const k = keyFn(r); if(!m.has(k)) m.set(k, []); m.get(k).push(r); }); return m; }
+const somaF = (rows, f) => rows.reduce((a, r) => a + (Number(f(r)) || 0), 0);
+const media = arr => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null;
+function cepUF(cep){
+  const n = parseInt(String(cep || '').replace(/\D/g, '').slice(0, 5), 10); if(!n) return null;
+  const R = [[1000,19999,'SP'],[20000,28999,'RJ'],[29000,29999,'ES'],[30000,39999,'MG'],[40000,48999,'BA'],[49000,49999,'SE'],[50000,56999,'PE'],[57000,57999,'AL'],[58000,58999,'PB'],[59000,59999,'RN'],[60000,63999,'CE'],[64000,64999,'PI'],[65000,65999,'MA'],[66000,68899,'PA'],[68900,68999,'AP'],[69000,69299,'AM'],[69300,69399,'RR'],[69400,69899,'AM'],[69900,69999,'AC'],[70000,72799,'DF'],[72800,72999,'GO'],[73000,73699,'DF'],[73700,76799,'GO'],[76800,76999,'RO'],[77000,77999,'TO'],[78000,78899,'MT'],[79000,79999,'MS'],[80000,87999,'PR'],[88000,89999,'SC'],[90000,99999,'RS']];
+  const f = R.find(([a, b]) => n >= a && n <= b); return f ? f[2] : null;
+}
+const custoDev = r => (Number(r.frete_ida) || 0) + (Number(r.frete_reverso) || 0);
+
+function dashRows(tab){
+  const f = D.f;
+  return (S.data[tab] || []).filter(r => {
+    const d = r[dkey[tab]];
+    if(f.de && (!d || d < f.de)) return false;
+    if(f.ate && (!d || d > f.ate)) return false;
+    if(f.origem && r.origem !== f.origem) return false;
+    if(f.vend && (r.vendedor || '') !== f.vend) return false;
+    if(f.cd && tab === 'dev' && (f.cd === '_vazio' ? r.cd_origem : r.cd_origem !== f.cd)) return false;
+    return true;
+  });
+}
+
+// ---------- componentes ----------
+const tip = t => `data-tip="${esc(t)}"`;
+function card(title, sub, body, cls=''){ return `<section class="dc ${cls}"><h3>${title}</h3>${sub ? `<p class="dsub">${sub}</p>` : ''}${body}</section>`; }
+function tile(k, v, sub, cls='', subCls=''){ return `<div class="dt ${cls}"><div class="k">${k}</div><div class="v">${v}</div>${sub ? `<div class="s ${subCls}">${sub}</div>` : ''}</div>`; }
+function vazio(msg='Sem dados no período/filtro.'){ return `<div class="dempty">${msg}</div>`; }
+// barras horizontais: uma série, uma cor, valor sempre escrito ao lado
+function hbars(items, { fmt = fmtN, max = 10, color = DC.a } = {}){
+  if(!items.length) return vazio();
+  const top = items.slice(0, max), rest = items.slice(max);
+  if(rest.length) top.push({ label: `Outros (${rest.length})`, value: rest.reduce((a, i) => a + i.value, 0), sub: '', outros: 1 });
+  const mx = Math.max(...top.map(i => i.value), 0) || 1;
+  return `<div class="hb">${top.map(i => `<div class="hr" ${tip(`${i.label}: ${fmt(i.value)}${i.sub ? ' · ' + i.sub : ''}`)}>
+      <div class="hl" title="${esc(i.label)}">${esc(i.label)}</div>
+      <div class="ht"><div class="hf" style="width:${Math.max(i.value / mx * 100, i.value ? 1.5 : 0)}%;background:${i.outros ? 'var(--dim)' : color}"></div></div>
+      <div class="hv">${fmt(i.value)}${i.sub ? `<span>${esc(i.sub)}</span>` : ''}</div></div>`).join('')}</div>`;
+}
+// barras agrupadas (2 séries) com legenda + rótulo de valor em cada barra
+function hbars2(items, names, { fmt = fmtN, max = 10 } = {}){
+  if(!items.length) return vazio();
+  const top = items.slice(0, max);
+  const mx = Math.max(...top.flatMap(i => [i.a, i.b]), 0) || 1;
+  return `<div class="dleg"><span><i style="background:${DC.a}"></i>${names[0]}</span><span><i style="background:${DC.b}"></i>${names[1]}</span></div>
+    <div class="hb">${top.map(i => `<div class="hr hr2">
+      <div class="hl" title="${esc(i.label)}">${esc(i.label)}</div>
+      <div class="ht2">
+        <div class="ln" ${tip(`${i.label} · ${names[0]}: ${fmt(i.a)}`)}><div class="ht"><div class="hf" style="width:${Math.max(i.a / mx * 100, i.a ? 1.5 : 0)}%;background:${DC.a}"></div></div><b>${fmt(i.a)}</b></div>
+        <div class="ln" ${tip(`${i.label} · ${names[1]}: ${fmt(i.b)}`)}><div class="ht"><div class="hf" style="width:${Math.max(i.b / mx * 100, i.b ? 1.5 : 0)}%;background:${DC.b}"></div></div><b>${fmt(i.b)}</b></div>
+      </div></div>`).join('')}</div>`;
+}
+// matriz com intensidade (uma cor, claro → escuro) e o número sempre escrito
+function matriz(rowsL, colsL, val, { fmt = fmtN, total = true } = {}){
+  if(!rowsL.length) return vazio();
+  const all = rowsL.flatMap(r => colsL.map(c => val(r, c)));
+  const mx = Math.max(...all, 0) || 1;
+  const cell = (v, t) => `<td class="hm" ${tip(t)} style="background:rgba(139,92,246,${v ? 0.12 + 0.6 * v / mx : 0})">${v ? fmt(v) : '<span class="sub">—</span>'}</td>`;
+  return `<div class="dtw"><table class="dtab"><thead><tr><th></th>${colsL.map(c => `<th class="n">${esc(c)}</th>`).join('')}${total ? '<th class="n">Total</th>' : ''}</tr></thead><tbody>
+    ${rowsL.map(r => `<tr><td>${esc(r)}</td>${colsL.map(c => cell(val(r, c), `${r} × ${c}: ${fmt(val(r, c))}`)).join('')}${total ? `<td class="n"><b>${fmt(colsL.reduce((a, c) => a + val(r, c), 0))}</b></td>` : ''}</tr>`).join('')}
+  </tbody></table></div>`;
+}
+function tabela(head, rows, numCols = []){
+  if(!rows.length) return vazio();
+  return `<div class="dtw"><table class="dtab"><thead><tr>${head.map((h, i) => `<th class="${numCols.includes(i) ? 'n' : ''}">${h}</th>`).join('')}</tr></thead><tbody>
+    ${rows.map(r => `<tr>${r.map((c, i) => `<td class="${numCols.includes(i) ? 'n' : ''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+// colunas por mês: uma série; valor no topo da maior e no tooltip de todas
+function vbars(meses, val, fmt = fmtN){
+  if(!meses.length) return vazio();
+  const vs = meses.map(val), mx = Math.max(...vs, 0) || 1, imax = vs.indexOf(Math.max(...vs));
+  return `<div class="vb">${meses.map((m, i) => `<div class="vc" ${tip(`${mesLabel(m)}: ${fmt(vs[i])}`)}>
+      <div class="vv">${(i === imax || i === vs.length - 1) && vs[i] ? fmt(vs[i]) : ''}</div>
+      <div class="vt"><div class="vf" style="height:${Math.max(vs[i] / mx * 100, vs[i] ? 2 : 0)}%"></div></div>
+      <div class="vl">${mesLabel(m)}</div></div>`).join('')}</div>`;
+}
+
+// ---------- cálculos + render ----------
+function renderDash(){
+  const dev = dashRows('dev'), adi = dashRows('adi'), des = dashRows('des'), col = dashRows('col');
+  const cdNota = D.f.cd ? '<span class="dnote">Filtro de CD vale só para Devoluções.</span>' : '';
+  const out = [];
+
+  // ===== 1. VISÃO GERAL =====
+  const valDev = somaF(dev, r => r.valor_nfd), freteDev = somaF(dev, custoDev);
+  const valAdi = somaF(adi, r => r.valor_adicional), valDes = somaF(des, r => r.valor);
+  const custo = freteDev + valAdi + valDes;
+  const pendDev = dev.filter(r => r.status === 'pendente').length, pendAdi = adi.filter(r => r.status === 'pendente').length, pendDes = des.filter(r => r.status === 'pendente').length;
+  const colAtr = col.filter(r => ['sem_resposta', 'coleta_atrasada'].includes(stInfoCol(r).k)).length;
+  out.push(`<div class="dsec"><h2>1 · Visão geral</h2>${cdNota}</div>`);
+  out.push(`<div class="dtiles">
+    ${tile('Custo direto', fmtR(custo), 'fretes das devoluções + adicionais + descontos', 'hero')}
+    ${tile('Devoluções', fmtN(dev.length), `${fmtR(valDev)} em mercadoria devolvida`)}
+    ${tile('Frete das devoluções', fmtR(freteDev), `${fmtPct(pct(freteDev, valDev))} do valor devolvido`)}
+    ${tile('Adicionais pagos', fmtR(valAdi), `${fmtN(adi.length)} autorizações`)}
+    ${tile('Descontos concedidos', fmtR(valDes), `${fmtN(des.length)} autorizações`)}
+    ${tile('Pendências', fmtN(pendDev + pendAdi + pendDes + colAtr), `${pendDev} dev · ${pendAdi} adic · ${pendDes} desc · ${colAtr} coletas atrasadas`, 'warn')}
+  </div>`);
+  // evolução mensal
+  const mesesSet = new Set();
+  [['dev', dev], ['adi', adi], ['des', des], ['col', col]].forEach(([t, rs]) => rs.forEach(r => { const d = r[dkey[t]]; if(d) mesesSet.add(d.slice(0, 7)); }));
+  const meses = [...mesesSet].sort().slice(-12);
+  const porMes = (rs, t, f) => m => somaF(rs.filter(r => (r[dkey[t]] || '').startsWith(m)), f);
+  const devMes = porMes(dev, 'dev', () => 1);
+  out.push(`<div class="dgrid">
+    ${card('Devoluções por mês', 'Quantidade de devoluções (últimos 12 meses do filtro)', vbars(meses, devMes))}
+    ${card('Mês a mês, todas as abas', 'Valores em R$', tabela(['Mês', 'Devoluções', 'Valor devolvido', 'Frete', 'Adicional', 'Descontos', 'Coletas'],
+        meses.slice().reverse().map(m => [mesLabel(m), fmtN(devMes(m)), fmtR(porMes(dev, 'dev', r => r.valor_nfd)(m)), fmtR(porMes(dev, 'dev', custoDev)(m)),
+          fmtR(porMes(adi, 'adi', r => r.valor_adicional)(m)), fmtR(porMes(des, 'des', r => r.valor)(m)), fmtN(porMes(col, 'col', () => 1)(m))]), [1,2,3,4,5,6]))}
+  </div>`);
+  // ranking de responsáveis
+  const gMot = [...group(dev, r => r.motivo || '(sem motivo)')].map(([k, rs]) => ({ label: k, qtd: rs.length, valor: somaF(rs, r => r.valor_nfd), frete: somaF(rs, custoDev) }));
+  out.push(`<div class="dgrid">
+    ${card('Quem gera mais devoluções', 'Motivo da devolução · quantidade', hbars(gMot.map(i => ({ label: i.label, value: i.qtd, sub: fmtPct(pct(i.qtd, dev.length)) })).sort((a, b) => b.value - a.value)))}
+    ${card('Quem gera mais custo de frete', 'Motivo da devolução · frete ida + reverso', hbars(gMot.map(i => ({ label: i.label, value: i.frete, sub: `${i.qtd} dev.` })).sort((a, b) => b.value - a.value), { fmt: fmtR }))}
+  </div>`);
+
+  // ===== 2. DEVOLUÇÕES =====
+  out.push(`<div class="dsec"><h2>2 · Devoluções</h2></div>`);
+  const mots = gMot.sort((a, b) => b.qtd - a.qtd).map(i => i.label);
+  const cds = ['MT', 'GRU', '(sem CD)'];
+  const cdOf = r => r.cd_origem || '(sem CD)';
+  const semCd = dev.filter(r => !r.cd_origem).length;
+  out.push(`<div class="dgrid">
+    ${card('Motivo × valor devolvido', 'Valor da mercadoria devolvida por motivo', hbars(gMot.map(i => ({ label: i.label, value: i.valor, sub: fmtPct(pct(i.valor, valDev)) })).sort((a, b) => b.value - a.value), { fmt: fmtR }))}
+    ${card('Motivo × CD de origem', `Quantidade de devoluções${semCd ? ` · ${semCd} ainda sem CD preenchido` : ''}`, matriz(mots, cds, (m, c) => dev.filter(r => (r.motivo || '(sem motivo)') === m && cdOf(r) === c).length))}
+  </div>`);
+  const gTr = [...group(dev, r => r.transportadora || '(sem transp.)')];
+  const trMotivo = gTr.map(([k, rs]) => ({ label: k, value: rs.filter(r => r.motivo === 'Transportadora').length, sub: `de ${rs.length} dev.` })).filter(i => i.value).sort((a, b) => b.value - a.value);
+  const trRev = gTr.map(([k, rs]) => { const c = rs.filter(r => r.frete_reverso != null && !r.frete_reverso_sem); return { label: k, value: media(c.map(r => +r.frete_reverso)) || 0, sub: `${c.length} com frete · total ${fmtR(somaF(c, r => r.frete_reverso))}` }; }).filter(i => i.value).sort((a, b) => b.value - a.value);
+  out.push(`<div class="dgrid">
+    ${card('Transportadora que mais causa devolução', 'Devoluções com motivo "Transportadora"', hbars(trMotivo))}
+    ${card('Frete reverso médio por transportadora', 'Média por devolução (só onde há frete)', hbars(trRev, { fmt: fmtR }))}
+  </div>`);
+  const comFrete = dev.filter(r => Number(r.valor_nfd) > 0 && custoDev(r) > 0).map(r => ({ r, p: custoDev(r) / Number(r.valor_nfd) * 100 }));
+  const caros = comFrete.filter(x => x.p >= 50).sort((a, b) => b.p - a.p);
+  const gUF = [...group(dev, r => r.uf || '(sem UF)')].map(([k, rs]) => { const mm = [...group(rs, r => r.motivo || '—')].sort((a, b) => b[1].length - a[1].length)[0]; return { label: k, value: rs.length, sub: `mais: ${mm[0]}` }; }).sort((a, b) => b.value - a.value);
+  out.push(`<div class="dgrid">
+    ${card('Frete × valor da mercadoria', `Em média o frete (ida + reverso) custa <b>${fmtPct(media(comFrete.map(x => x.p)) || 0)}</b> do valor devolvido. ${caros.length} devoluções com frete ≥ 50% do valor:`,
+      tabela(['NF', 'Cliente', 'Valor NFD', 'Frete', '% do valor'], caros.slice(0, 10).map(({ r, p }) => [`<span class="mono">${esc(r.nf)}</span>`, `<div class="clip1">${esc(r.cliente || '')}</div>`, fmtR(r.valor_nfd), fmtR(custoDev(r)), `<b>${fmtPct(p)}</b>`]), [2,3,4]))}
+    ${card('UF × devoluções', 'Quantidade por estado e o motivo mais comum', hbars(gUF, { max: 12 }))}
+  </div>`);
+  const gCli = [...group(dev.filter(r => r.cnpj), r => r.cnpj)].filter(([, rs]) => rs.length > 1).map(([k, rs]) => {
+    const mm = [...group(rs, r => r.motivo || '—')].sort((a, b) => b[1].length - a[1].length)[0][0];
+    return [`<div class="clip1">${esc(rs[0].cliente || '')}</div><div class="sub">${esc(maskCnpj(k))}</div>`, rs.length, fmtR(somaF(rs, r => r.valor_nfd)), esc(mm), rs.length]; }).sort((a, b) => b[4] - a[4]);
+  const devAv = dev.filter(r => r.origem === 'Avacy');
+  const vends = [...group(devAv, r => r.vendedor || '(sem vendedor)')].sort((a, b) => b[1].length - a[1].length).map(([k]) => k).slice(0, 12);
+  const motAv = [...new Set(devAv.map(r => r.motivo || '(sem motivo)'))];
+  out.push(`<div class="dgrid">
+    ${card('Clientes reincidentes', `${gCli.length} clientes com 2 ou mais devoluções`, tabela(['Cliente', 'Devoluções', 'Valor', 'Motivo mais comum'], gCli.slice(0, 10).map(r => r.slice(0, 4)), [1,2]))}
+    ${card('Vendedor × motivo (Avacy)', 'Quantidade de devoluções por vendedor', devAv.length ? matriz(vends, motAv, (v, m) => devAv.filter(r => (r.vendedor || '(sem vendedor)') === v && (r.motivo || '(sem motivo)') === m).length) : vazio('Ainda não há devoluções Avacy no período.'))}
+  </div>`);
+  const devM = dev.filter(r => r.origem === 'Martins');
+  out.push(`<div class="dgrid">
+    ${card('Martins × Avacy', 'Comparação dos dois canais', `<div class="dtiles in">
+        ${tile('Martins', fmtN(devM.length) + ' dev.', `${fmtR(somaF(devM, r => r.valor_nfd))} · frete ${fmtR(somaF(devM, custoDev))}`)}
+        ${tile('Avacy', fmtN(devAv.length) + ' dev.', `${fmtR(somaF(devAv, r => r.valor_nfd))} · frete ${fmtR(somaF(devAv, custoDev))}`)}</div>`)}
+    ${card('Motivos: Martins × Avacy', 'Quantidade de devoluções por motivo', hbars2(mots.map(m => ({ label: m, a: devM.filter(r => (r.motivo || '(sem motivo)') === m).length, b: devAv.filter(r => (r.motivo || '(sem motivo)') === m).length })), ['Martins', 'Avacy']))}
+  </div>`);
+
+  // ===== 3. ADICIONAL =====
+  out.push(`<div class="dsec"><h2>3 · Adicional</h2></div>`);
+  const fretAdi = somaF(adi.filter(r => r.valor_frete != null), r => r.valor_frete);
+  const gTa = [...group(adi, r => r.transportadora || '(sem transp.)')].map(([k, rs]) => { const v = somaF(rs, r => r.valor_adicional), fr = somaF(rs, r => r.valor_frete); return { label: k, value: v, sub: `${rs.length} · ${fr ? fmtPct(pct(v, fr)) + ' do frete' : 'sem frete'}` }; }).sort((a, b) => b.value - a.value);
+  const gReg = [...group(adi, r => cepUF(r.cep) || '(sem CEP)')].map(([k, rs]) => ({ label: k, value: somaF(rs, r => r.valor_adicional), sub: `${rs.length} autoriz.` })).sort((a, b) => b.value - a.value);
+  const gCa = [...group(adi, r => r.cnpj || r.cliente || '—')].map(([k, rs]) => ({ label: rs[0].cliente || maskCnpj(k), value: somaF(rs, r => r.valor_adicional), sub: `${rs.length}x` })).sort((a, b) => b.value - a.value);
+  const GRUPOS_ADI = [[/ZONA RURAL/, 'Zona rural']];   // variações do mesmo motivo
+  const motAdi = r => { const t = normTxt(r.motivo); if(!t) return '(sem motivo)'; const g = GRUPOS_ADI.find(([re]) => re.test(t)); return g ? g[1] : r.motivo.trim(); };
+  const gMa = [...group(adi, r => normTxt(motAdi(r)))].map(([k, rs]) => { const v = new Set(rs.map(r => normTxt(r.motivo))).size; return { label: motAdi(rs[0]), value: rs.length, sub: fmtR(somaF(rs, r => r.valor_adicional)) + (v > 1 ? ` · ${v} escritas` : '') }; }).sort((a, b) => b.value - a.value);
+  out.push(`<div class="dtiles">
+    ${tile('Adicional pago', fmtR(valAdi), `${fmtN(adi.length)} autorizações`)}
+    ${tile('Adicional ÷ frete', fmtPct(pct(valAdi, fretAdi)), `sobre ${fmtR(fretAdi)} de frete`)}
+    ${tile('Adicional médio', fmtR(adi.length ? valAdi / adi.length : 0), 'por autorização')}
+  </div>`);
+  out.push(`<div class="dgrid">
+    ${card('Transportadora × valor adicional', 'Quem mais cobra taxa extra (e quanto isso pesa no frete)', hbars(gTa, { fmt: fmtR }))}
+    ${card('Região (UF pelo CEP) × adicional', 'Onde a entrega sai mais cara', hbars(gReg, { fmt: fmtR }))}
+  </div><div class="dgrid">
+    ${card('Clientes que mais geram adicional', 'Valor adicional por cliente', hbars(gCa, { fmt: fmtR }))}
+    ${card('Motivos do adicional', 'Textos com o mesmo sentido agrupados (ex.: todas as menções a zona rural)', hbars(gMa))}
+  </div>`);
+
+  // ===== 4. DESCONTOS =====
+  out.push(`<div class="dsec"><h2>4 · Descontos</h2></div>`);
+  const desM = des.filter(r => r.origem === 'Martins'), desA = des.filter(r => r.origem === 'Avacy');
+  const gMd = [...group(des, r => r.motivo || '(sem motivo)')].map(([k, rs]) => ({ label: k, value: somaF(rs, r => r.valor), sub: `${rs.length}x` })).sort((a, b) => b.value - a.value);
+  const gTd = [...group(des, r => r.tipo || '—')].map(([k, rs]) => ({ label: k, value: somaF(rs, r => r.valor), sub: `${rs.length}x` })).sort((a, b) => b.value - a.value);
+  const comCod = des.filter(r => r.codigo_cliente);
+  const gCd = [...group(comCod, r => r.codigo_cliente)].filter(([, rs]) => rs.length > 1)
+    .map(([k, rs]) => [`<span class="mono">${esc(k)}</span>`, esc([...new Set(rs.map(r => r.vendedor).filter(Boolean))].join(', ') || '—'), rs.length, fmtR(somaF(rs, r => r.valor)), esc([...new Set(rs.map(r => r.motivo).filter(Boolean))].join(', '))]).sort((a, b) => b[2] - a[2]);
+  out.push(`<div class="dtiles">
+    ${tile('Descontos', fmtR(valDes), `${fmtN(des.length)} autorizações`)}
+    ${tile('Martins (abatido do repasse)', fmtR(somaF(desM, r => r.valor)), `${desM.length} autorizações`)}
+    ${tile('Avacy (NCC, abatimento etc.)', fmtR(somaF(desA, r => r.valor)), `${desA.length} autorizações`)}
+  </div>`);
+  out.push(`<div class="dgrid">
+    ${card('Motivo × valor', 'Falta aponta para expedição; defeito, para produto', hbars(gMd, { fmt: fmtR }))}
+    ${card('Tipo × valor', 'Como a Avacy está pagando esses problemas', hbars(gTd, { fmt: fmtR }))}
+  </div><div class="dgrid">
+    ${card('Reincidência', `Clientes (pelo código) com 2 ou mais descontos · ${des.length - comCod.length} descontos ainda sem código do cliente`, comCod.length ? tabela(['Cód. cliente', 'Vendedor', 'Descontos', 'Valor', 'Motivos'], gCd.slice(0, 10), [2,3]) : vazio('Preencham o código do cliente nos descontos para ver a reincidência.'))}
+    ${card('Descontos por vendedor', 'Valor por vendedor', hbars([...group(des, r => r.vendedor || '(sem vendedor)')].map(([k, rs]) => ({ label: k, value: somaF(rs, r => r.valor), sub: `${rs.length}x` })).sort((a, b) => b.value - a.value), { fmt: fmtR }))}
+  </div>`);
+
+  // ===== 5. COLETA =====
+  out.push(`<div class="dsec"><h2>5 · Coleta</h2></div>`);
+  const ks = col.map(r => stInfoCol(r).k);
+  const cnt = k => ks.filter(x => x === k).length;
+  out.push(`<div class="dtiles">
+    ${tile('Aguardando resposta', fmtN(cnt('aguardando') + cnt('sem_resposta')), cnt('sem_resposta') ? `⚠ ${cnt('sem_resposta')} sem resposta há mais de 7 dias` : 'nenhuma passou de 7 dias', '', cnt('sem_resposta') ? 'bad' : '')}
+    ${tile('Agendadas', fmtN(cnt('agendada') + cnt('coleta_atrasada')), cnt('coleta_atrasada') ? `⚠ ${cnt('coleta_atrasada')} já passaram da data prevista` : 'todas dentro da data prevista', '', cnt('coleta_atrasada') ? 'bad' : '')}
+    ${tile('Coletadas', fmtN(cnt('coletada')), `${fmtPct(pct(cnt('coletada'), col.length))} das coletas`)}
+    ${tile('Recusadas', fmtN(cnt('recusada')), `${fmtPct(pct(cnt('recusada'), col.length))} das coletas`)}
+  </div>`);
+  const gTc = [...group(col, r => r.transp_coleta || '(sem transp.)')].map(([k, rs]) => {
+    const resp = rs.filter(r => r.data_resposta && r.data_abertura).map(r => diasEntre(r.data_abertura, r.data_resposta));
+    const rec = rs.filter(r => r.status === 'recusada').length;
+    const agend = rs.filter(r => r.resposta === 'aceita' && r.data_prevista);
+    const atr = agend.filter(r => r.data_coleta ? r.data_coleta > r.data_prevista : hojeISO() > r.data_prevista).length;
+    const atrDias = agend.filter(r => r.data_coleta).map(r => diasEntre(r.data_prevista, r.data_coleta));
+    const reag = rs.reduce((a, r) => a + nReag(r), 0);
+    return { k, n: rs.length, resp: media(resp), rec, pRec: pct(rec, rs.length), atr, pAtr: pct(atr, agend.length), nAg: agend.length, reag, atrMed: media(atrDias) };
+  }).sort((a, b) => b.n - a.n);
+  const pior = (arr, f) => Math.max(...arr.map(f).filter(v => v != null && !isNaN(v)), -Infinity);
+  const mR = pior(gTc, x => x.resp), mRec = pior(gTc, x => x.pRec), mA = pior(gTc, x => x.pAtr), mRe = pior(gTc, x => x.reag), mAt = pior(gTc, x => x.atrMed);
+  const varia = f => new Set(gTc.map(f).filter(v => v != null && !isNaN(v))).size > 1;
+  const V = { r: varia(x => x.resp), rec: varia(x => x.pRec), a: varia(x => x.pAtr), re: varia(x => x.reag), at: varia(x => x.atrMed) };
+  const hi = (v, m, txt, ok) => ok && v != null && v > 0 && v === m ? `<b class="worst">${txt}</b>` : txt;
+  out.push(card('Desempenho das transportadoras na coleta', 'Em destaque, o pior valor de cada coluna · "Atraso médio" = dias entre a data prevista e a coleta real',
+    tabela(['Transportadora', 'Coletas', 'Dias até responder', 'Recusadas', 'Coletas atrasadas', 'Reagendamentos', 'Atraso médio'],
+      gTc.map(x => [esc(x.k), x.n, hi(x.resp, mR, fmtDias(x.resp), V.r), hi(x.pRec, mRec, `${x.rec} (${fmtPct(x.pRec)})`, V.rec), hi(x.pAtr, mA, x.nAg ? `${x.atr} de ${x.nAg} (${fmtPct(x.pAtr)})` : '—', V.a), hi(x.reag, mRe, fmtN(x.reag), V.re), hi(x.atrMed, mAt, fmtDias(x.atrMed), V.at)]), [1,2,3,4,5,6]), 'wide'));
+  const motsC = [...group(col, r => r.motivo || '(sem motivo)')].map(([k, rs]) => ({ label: k, value: rs.length, sub: fmtPct(pct(rs.length, col.length)) })).sort((a, b) => b.value - a.value);
+  const fps = [...new Set(col.map(r => r.forma_pagamento || '(sem forma)'))];
+  out.push(`<div class="dgrid">
+    ${card('Por que os produtos estão voltando', 'Motivo da coleta · quantidade', hbars(motsC))}
+    ${card('Forma de pagamento × motivo', 'Quantidade de coletas', matriz(motsC.map(i => i.label), fps, (m, f) => col.filter(r => (r.motivo || '(sem motivo)') === m && (r.forma_pagamento || '(sem forma)') === f).length))}
+  </div>`);
+
+  $('#dashBody').innerHTML = out.join('');
+}
+const r0 = rs => rs[0];
+// status de coleta calculado sem depender da aba aberta
+function stInfoCol(r){ const t = S.tab; S.tab = 'col'; const i = stInfo(r); S.tab = t; return i; }
+
+// ---------- filtros do dashboard ----------
+function dashPreset(p){
+  const h = hojeISO(), y = h.slice(0, 4), m = h.slice(0, 7);
+  const back = n => { const d = new Date(+y, +h.slice(5, 7) - 1 - n, 1); return d.toISOString().slice(0, 7) + '-01'; };
+  const map = { mes: [m + '-01', h], tri: [back(2), h], ano: [y + '-01-01', h], tudo: ['', ''] };
+  [D.f.de, D.f.ate] = map[p]; $('#dDe').value = D.f.de; $('#dAte').value = D.f.ate;
+  $$('#dashBar .chipb').forEach(b => b.classList.toggle('on', b.dataset.p === p));
+  renderDash();
+}
+function dashFilterOpts(){
+  const vs = [...new Set(['dev','adi','des','col'].flatMap(t => (S.data[t] || []).map(r => r.vendedor)).filter(Boolean))].sort();
+  const cur = $('#dVend').value;
+  $('#dVend').innerHTML = '<option value="">Todos</option>' + vs.map(v => `<option ${v === cur ? 'selected' : ''}>${esc(v)}</option>`).join('');
+}
+async function showDash(force){
+  S.tab = 'dash'; ls.set('dev_tab', 'dash');
+  $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === 'dash'));
+  document.body.classList.add('is-dash');
+  $('#dashBody').innerHTML = '<div class="dempty">Carregando as 4 abas…</div>';
+  try {
+    for(const t of ['dev','adi','des','col']){
+      if(force || !S.data[t]){ S.data[t] = await fetchAll(t); if(t === 'col') await loadReag(); }
+    }
+  } catch(e){ $('#dashBody').innerHTML = `<div class="dempty">Não consegui ler o banco (${esc(e.message || e)}).</div>`; return; }
+  dashFilterOpts(); renderDash();
+}
+document.addEventListener('mouseover', e => {
+  const el = e.target.closest('[data-tip]'), t = $('#dtip');
+  if(!el){ t.style.display = 'none'; return; }
+  t.textContent = el.dataset.tip; t.style.display = 'block';
+});
+document.addEventListener('mousemove', e => { const t = $('#dtip'); if(t.style.display === 'block'){ t.style.left = Math.min(e.clientX + 14, innerWidth - t.offsetWidth - 8) + 'px'; t.style.top = (e.clientY + 16) + 'px'; } });
+$('#dashBar').addEventListener('change', e => {
+  if(e.target.id === 'dDe' || e.target.id === 'dAte'){ $$('#dashBar .chipb').forEach(b => b.classList.remove('on')); }
+  D.f = { de: $('#dDe').value, ate: $('#dAte').value, origem: $('#dOrig').value, cd: $('#dCd').value, vend: $('#dVend').value };
+  renderDash();
+});
+$('#dashBar').addEventListener('click', e => { const b = e.target.closest('.chipb'); if(b) dashPreset(b.dataset.p); });
 
 // ---------- início ----------
 $('#env').textContent = CONFIG.AMBIENTE;
