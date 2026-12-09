@@ -495,6 +495,7 @@ const TABS = {
       {h:'NF', k:'nf', v:r => nfCell(r.nf)},
       {h:'Cliente', k:'cliente', v:r => `<div class="clip2">${esc(r.cliente) || ''}</div><div class="sub nw">${esc(maskCnpj(r.cnpj)) || MISS}</div>`},
       {h:'NFD', k:'nfd', v:r => nfCell(r.nfd)},
+      {h:'Valor NFD', k:'valor_nfd', n:1, v:r => r.valor_nfd == null ? MISS : brl(r.valor_nfd)},
       {h:'Transp. ida', k:'transp_ida', v:r => esc(r.transp_ida) || MISS},
       {h:'Transp. coleta', k:'transp_coleta', v:r => esc(r.transp_coleta) || MISS},
       {h:'Pagamento', k:'forma_pagamento', v:r => r.forma_pagamento ? `<span class="nw">${esc(r.forma_pagamento)}</span>` : MISS},
@@ -513,6 +514,7 @@ const TABS = {
         {k:'cliente', l:'Cliente (razão social)', full:1},
         {k:'transp_ida', l:'Transportadora de ida', req:1, t:'transp'},
         {k:'nfd', l:'NFDs', req:1, t:'multi', full:1},
+        {k:'valor_nfd', l:'Valor da NFD (soma, se houver mais de uma)', req:1, t:'num'},
         {k:'forma_pagamento', l:'Forma de pagamento', req:1, t:'sel', opts:['BOLETO','PIX','CARTÃO DE CRÉDITO']},
       ]],
       ['Da solicitação', [
@@ -529,7 +531,7 @@ const TABS = {
       ]],
     ],
     csv: [
-      ['NF', r => r.nf], ['CNPJ', r => r.cnpj], ['NFD', r => r.nfd], ['TRANSPORTADORA IDA', r => r.transp_ida], ['TRANSPORTADORA COLETA', r => r.transp_coleta],
+      ['NF', r => r.nf], ['CNPJ', r => r.cnpj], ['NFD', r => r.nfd], ['VALOR NFD', r => csvNum(r.valor_nfd)], ['TRANSPORTADORA IDA', r => r.transp_ida], ['TRANSPORTADORA COLETA', r => r.transp_coleta],
       ['MOTIVO', r => r.motivo], ['OCORRÊNCIA', r => r.ocorrencia], ['FORMA DE PAGAMENTO', r => r.forma_pagamento], ['PROTOCOLO', r => r.protocolo],
       ['DATA SOLICITAÇÃO', r => brDate(r.data_abertura)], ['RESPOSTA', r => ({aceita:'Aceita', recusada:'Recusada'})[r.resposta] || 'Aguardando'],
       ['DATA RESPOSTA', r => brDate(r.data_resposta)], ['DIAS ATÉ RESPOSTA', r => r.data_resposta ? diasEntre(r.data_abertura, r.data_resposta) : ''],
@@ -575,7 +577,7 @@ const COLS_DB = {
   dev: ['origem','vendedor','transportadora','cliente','cnpj','nf','uf','cep','valor_nf','chave_nfe','nfd','volumes','valor_nfd','data_devolucao','frete_ida','frete_ida_sem','frete_reverso','frete_reverso_sem','motivo','ocorrencia','pedido','cd_origem'],
   adi: ['origem','vendedor','cliente','cnpj','nf','valor_nf','transportadora','cep','valor_frete','frete_sem','valor_adicional','data_autorizacao','motivo'],
   des: ['origem','vendedor','tipo','pedido','nf','codigo_cliente','motivo','valor','data_autorizacao','ocorrencia'],
-  col: ['origem','vendedor','nf','cnpj','cliente','nfd','transp_ida','transp_coleta','motivo','ocorrencia','protocolo','forma_pagamento','data_abertura','data_coleta','chave_nfe','resposta','data_resposta','data_prevista'],
+  col: ['origem','vendedor','nf','cnpj','cliente','nfd','transp_ida','transp_coleta','motivo','ocorrencia','protocolo','forma_pagamento','valor_nfd','data_abertura','data_coleta','chave_nfe','resposta','data_resposta','data_prevista'],
 };
 const base = x => ({ origem: x.origem, vendedor: x.vendedor, cliente: x.cliente, cnpj: x.cnpj, nf: x.nf, valor_nf: x.vNF });
 const sum = (rows, k) => rows.reduce((a, r) => a + (Number(r[k]) || 0), 0);
@@ -1486,6 +1488,7 @@ function renderDash(){
     ${tile('Agendadas', fmtN(cnt('agendada') + cnt('coleta_atrasada')), cnt('coleta_atrasada') ? `⚠ ${cnt('coleta_atrasada')} já passaram da data prevista` : 'todas dentro da data prevista', '', cnt('coleta_atrasada') ? 'bad' : '')}
     ${tile('Coletadas', fmtN(cnt('coletada')), `${fmtPct(pct(cnt('coletada'), col.length))} das coletas`)}
     ${tile('Recusadas', fmtN(cnt('recusada')), `${fmtPct(pct(cnt('recusada'), col.length))} das coletas`)}
+    ${tile('Valor em coletas abertas', fmtR(somaF(col.filter(r => r.status === 'aguardando' || r.status === 'agendada'), r => r.valor_nfd)), `${fmtR(somaF(col, r => r.valor_nfd))} no total do período`)}
   </div>`);
   const gTc = [...group(col, r => r.transp_coleta || '(sem transp.)')].map(([k, rs]) => {
     const resp = rs.filter(r => r.data_resposta && r.data_abertura).map(r => diasEntre(r.data_abertura, r.data_resposta));
