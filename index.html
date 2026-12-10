@@ -1401,11 +1401,34 @@ function renderDash(){
   </div>`);
 
   // ===== 2. DEVOLUÇÕES =====
-  out.push(`<div class="dsec"><h2>2 · Devoluções</h2></div>`);
   const mots = gMot.sort((a, b) => b.qtd - a.qtd).map(i => i.label);
   const cds = ['MT', 'GRU', '(sem CD)'];
   const cdOf = r => r.cd_origem || '(sem CD)';
   const semCd = dev.filter(r => !r.cd_origem).length;
+
+  // ===== 2. CD DE ORIGEM =====
+  const dMT = dev.filter(r => r.cd_origem === 'MT'), dGRU = dev.filter(r => r.cd_origem === 'GRU'), comCd = dMT.length + dGRU.length;
+  const cdTile = (nome, rs, cor) => tile(`<span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${cor};margin-right:6px"></span>${nome}`,
+    `${fmtN(rs.length)} <span style="font-size:15px;color:var(--mute);font-weight:600">${fmtPct(pct(rs.length, comCd))}</span>`,
+    `${fmtR(somaF(rs, r => r.valor_nfd))} devolvidos · frete ${fmtR(somaF(rs, custoDev))}`);
+  const lider = dMT.length === dGRU.length ? null : (dMT.length > dGRU.length ? 'MT · Matriz' : 'GRU · Guarulhos');
+  const topMot = rs => [...group(rs, r => r.motivo || '(sem motivo)')].map(([k, x]) => ({ label: k, value: x.length, sub: `${fmtPct(pct(x.length, rs.length))} · ${fmtR(somaF(x, r => r.valor_nfd))}` })).sort((a, b) => b.value - a.value);
+  const mesesCd = [...new Set(dev.filter(r => r.data_devolucao && r.cd_origem).map(r => r.data_devolucao.slice(0, 7)))].sort().slice(-12);
+  out.push(`<div class="dsec"><h2>2 · CD de origem (MT × GRU)</h2>${comCd ? `<span class="dnote" style="color:var(--mute)">Mais devoluções: <b style="color:var(--ink)">${lider || 'empate'}</b> · Maior valor devolvido: <b style="color:var(--ink)">${somaF(dMT, r => r.valor_nfd) >= somaF(dGRU, r => r.valor_nfd) ? 'MT · Matriz' : 'GRU · Guarulhos'}</b></span>` : ''}</div>`);
+  out.push(`<div class="dtiles">
+    ${cdTile('MT · Matriz', dMT, DC.a)}
+    ${cdTile('GRU · Guarulhos', dGRU, DC.b)}
+    ${tile('Sem CD', fmtN(semCd), semCd ? 'devoluções ainda sem CD (ficam fora dos % acima)' : 'todas as devoluções têm CD')}
+  </div>`);
+  out.push(`<div class="dgrid">
+    ${card('Principais motivos · MT', `${fmtN(dMT.length)} devoluções · % sobre as devoluções da Matriz`, hbars(topMot(dMT), { color: DC.a }))}
+    ${card('Principais motivos · GRU', `${fmtN(dGRU.length)} devoluções · % sobre as devoluções de Guarulhos`, hbars(topMot(dGRU), { color: DC.b }))}
+  </div><div class="dgrid">
+    ${card('Motivos lado a lado', 'Quantidade de devoluções por motivo em cada CD', hbars2(mots.filter(m => m !== '(sem motivo)').map(m => ({ label: m, a: dMT.filter(r => (r.motivo || '(sem motivo)') === m).length, b: dGRU.filter(r => (r.motivo || '(sem motivo)') === m).length })), ['MT · Matriz', 'GRU · Guarulhos']))}
+    ${card('Mês a mês por CD', 'Quantidade de devoluções (só as que têm CD)', matriz(mesesCd.slice().reverse().map(mesLabel), ['MT', 'GRU'], (ml, c) => dev.filter(r => r.cd_origem === c && r.data_devolucao && mesLabel(r.data_devolucao.slice(0, 7)) === ml).length))}
+  </div>`);
+
+  out.push(`<div class="dsec"><h2>3 · Devoluções</h2></div>`);
   out.push(`<div class="dgrid">
     ${card('Motivo × valor devolvido', 'Valor da mercadoria devolvida por motivo', hbars(gMot.map(i => ({ label: i.label, value: i.valor, sub: fmtPct(pct(i.valor, valDev)) })).sort((a, b) => b.value - a.value), { fmt: fmtR }))}
     ${card('Motivo × CD de origem', `Quantidade de devoluções${semCd ? ` · ${semCd} ainda sem CD preenchido` : ''}`, matriz(mots, cds, (m, c) => dev.filter(r => (r.motivo || '(sem motivo)') === m && cdOf(r) === c).length))}
@@ -1444,7 +1467,7 @@ function renderDash(){
   </div>`);
 
   // ===== 3. ADICIONAL =====
-  out.push(`<div class="dsec"><h2>3 · Adicional</h2></div>`);
+  out.push(`<div class="dsec"><h2>4 · Adicional</h2></div>`);
   const fretAdi = somaF(adi.filter(r => r.valor_frete != null), r => r.valor_frete);
   const gTa = [...group(adi, r => r.transportadora || '(sem transp.)')].map(([k, rs]) => { const v = somaF(rs, r => r.valor_adicional), fr = somaF(rs, r => r.valor_frete); return { label: k, value: v, sub: `${rs.length} · ${fr ? fmtPct(pct(v, fr)) + ' do frete' : 'sem frete'}` }; }).sort((a, b) => b.value - a.value);
   const gReg = [...group(adi, r => cepUF(r.cep) || '(sem CEP)')].map(([k, rs]) => ({ label: k, value: somaF(rs, r => r.valor_adicional), sub: `${rs.length} autoriz.` })).sort((a, b) => b.value - a.value);
@@ -1466,7 +1489,7 @@ function renderDash(){
   </div>`);
 
   // ===== 4. DESCONTOS =====
-  out.push(`<div class="dsec"><h2>4 · Descontos</h2></div>`);
+  out.push(`<div class="dsec"><h2>5 · Descontos</h2></div>`);
   const desM = des.filter(r => r.origem === 'Martins'), desA = des.filter(r => r.origem === 'Avacy');
   const gMd = [...group(des, r => r.motivo || '(sem motivo)')].map(([k, rs]) => ({ label: k, value: somaF(rs, r => r.valor), sub: `${rs.length}x` })).sort((a, b) => b.value - a.value);
   const gTd = [...group(des, r => r.tipo || '—')].map(([k, rs]) => ({ label: k, value: somaF(rs, r => r.valor), sub: `${rs.length}x` })).sort((a, b) => b.value - a.value);
@@ -1487,7 +1510,7 @@ function renderDash(){
   </div>`);
 
   // ===== 5. COLETA =====
-  out.push(`<div class="dsec"><h2>5 · Coleta</h2></div>`);
+  out.push(`<div class="dsec"><h2>6 · Coleta</h2></div>`);
   const ks = col.map(r => stInfoCol(r).k);
   const cnt = k => ks.filter(x => x === k).length;
   out.push(`<div class="dtiles">
