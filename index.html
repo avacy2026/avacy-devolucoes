@@ -340,6 +340,9 @@ function maskCnpj(v){
 const maskCep = v => { const d = dig(v); return d.length === 8 ? d.slice(0,5) + '-' + d.slice(5) : (v || ''); };
 const nfList = v => [...new Set(String(v ?? '').split(/[\s,;\/]+/).map(dig).filter(Boolean))];
 const nfJoin = v => nfList(v).join(', ');
+const txtList = v => [...new Set(String(v ?? '').split(/[,;\n]+|\s+/).map(t => t.trim()).filter(Boolean))];
+const txtJoin = v => txtList(v).join(', ');
+const txtCell = v => { const l = txtList(v); return l.length > 1 ? `<div class="mono nfs">${l.map(n => `<div>${esc(n)}${copyBtn(n)}</div>`).join('')}</div>` : (l.length ? `<span class="mono nw">${esc(l[0])}${copyBtn(l[0])}</span>` : MISS); };
 const nfCell = v => { const l = nfList(v); return l.length > 1 ? `<div class="mono nfs">${l.map(n => `<div>${n}${copyBtn(n)}</div>`).join('')}</div>` : (l.length ? `<span class="mono nw">${l[0]}${copyBtn(l[0])}</span>` : MISS); };
 const copyBtn = v => v ? `<button class="cp" data-copy="${esc(v)}" title="Copiar">⧉</button>` : '';
 const MISS = '<span class="miss">—</span>';
@@ -456,8 +459,8 @@ const TABS = {
       {h:'Status', k:'status', v:r => badge(r)},
       {h:'Origem', k:'origem', v:r => `<span class="org org-${r.origem}">${esc(r.origem)}</span>${r.origem === 'Avacy' ? `<div class="sub">${esc(r.vendedor||'')}</div>` : ''}`},
       {h:'Tipo', k:'tipo', v:r => esc(r.tipo)},
-      {h:'Pedido', k:'pedido', v:r => r.pedido ? `<span class="mono nw">${esc(r.pedido)}${copyBtn(r.pedido)}</span>` : MISS},
-      {h:'NF', k:'nf', v:r => `<span class="mono nw">${esc(r.nf)}${copyBtn(r.nf)}</span>`},
+      {h:'Pedido', k:'pedido', v:r => txtCell(r.pedido)},
+      {h:'NF', k:'nf', v:r => nfCell(r.nf)},
       {h:'Cód. cliente', k:'codigo_cliente', v:r => r.codigo_cliente ? `<span class="mono nw">${esc(r.codigo_cliente)}${copyBtn(r.codigo_cliente)}</span>` : MISS},
       {h:'Motivo', k:'motivo', v:r => esc(r.motivo) || MISS},
       {h:'Valor', k:'valor', n:1, v:r => r.valor == null ? MISS : brl(r.valor)},
@@ -468,7 +471,7 @@ const TABS = {
     secoes: [
       ['Da nota fiscal', [
         {k:'origem', l:'Origem', t:'origem'}, {k:'vendedor', l:'Vendedor', t:'vend'},
-        {k:'nf', l:'Nota fiscal', req:1}, {k:'pedido', l:'Nº do pedido', req:1},
+        {k:'nf', l:'Notas fiscais', req:1, t:'multi', full:1}, {k:'pedido', l:'Nºs dos pedidos', req:1, t:'multiTxt', full:1},
         {k:'codigo_cliente', l:'Código do cliente'},
       ]],
       ['Da autorização', [
@@ -760,6 +763,7 @@ function fieldHTML(f, r){
     case 'uf': input = `<input id="${id}" value="${val}" maxlength="2" style="text-transform:uppercase">`; break;
     case 'area': input = `<textarea id="${id}">${val}</textarea>`; break;
     case 'multi': input = `<input type="hidden" id="${id}" value="${esc(nfJoin(v))}"><div class="multi" data-multi="${f.k}"><input type="text" inputmode="numeric" placeholder="Digite e tecle Enter"></div>`; break;
+    case 'multiTxt': input = `<input type="hidden" id="${id}" value="${esc(txtJoin(v))}"><div class="multi" data-multi="${f.k}" data-kind="txt"><input type="text" placeholder="Digite e tecle Enter"></div>`; break;
     case 'frete': input = `<div class="frete"><input type="text" inputmode="decimal" id="${id}" value="${v == null ? '' : brNum(v)}" placeholder="0,00" ${r[f.sem] ? 'disabled' : ''}>
         <label class="chk"><input type="checkbox" id="e_${f.sem}" ${r[f.sem] ? 'checked' : ''}> Sem frete</label></div>`; break;
     case 'motivo': {
@@ -836,8 +840,8 @@ function openDrawer(r, isNew=false){
     renderAnexos();
   }
   $$('#dBody [data-multi]').forEach(initMulti);
-  if(S.tab === 'adi' || S.tab === 'col'){
-    $$('#dBody .grid2')[0].insertAdjacentHTML('afterend', `<div class="anxadd"><button class="btn" id="xmlMais" type="button">📄 + Adicionar outra NF por XML</button><span class="sub">Mesmo cliente: soma a NF a este registro${S.tab === 'adi' ? ' e o valor' : ''}</span><input type="file" id="xmlMaisIn" accept=".xml,text/xml" multiple hidden></div>`);
+  if(S.tab === 'adi' || S.tab === 'col' || S.tab === 'des'){
+    $$('#dBody .grid2')[0].insertAdjacentHTML('afterend', `<div class="anxadd"><button class="btn" id="xmlMais" type="button">📄 + Adicionar outra NF por XML</button><span class="sub">${S.tab === 'des' ? 'Inclui a NF e o pedido dela neste desconto' : 'Mesmo cliente: soma a NF a este registro' + (S.tab === 'adi' ? ' e o valor' : '')}</span><input type="file" id="xmlMaisIn" accept=".xml,text/xml" multiple hidden></div>`);
     $('#xmlMais').onclick = () => $('#xmlMaisIn').click();
     $('#xmlMaisIn').onchange = e => { const f = [...e.target.files]; e.target.value = ''; addNfXml(f); };
   }
@@ -846,31 +850,33 @@ function openDrawer(r, isNew=false){
 }
 function initMulti(box){
   const hid = $('#e_' + box.dataset.multi), inp = box.querySelector('input');
+  const L = box.dataset.kind === 'txt' ? txtList : nfList, J = box.dataset.kind === 'txt' ? txtJoin : nfJoin;
   const draw = () => {
     box.querySelectorAll('.chip').forEach(c => c.remove());
-    nfList(hid.value).forEach(n => inp.insertAdjacentHTML('beforebegin', `<span class="chip">${n}<button type="button" data-n="${n}" title="Tirar">×</button></span>`));
+    L(hid.value).forEach(n => inp.insertAdjacentHTML('beforebegin', `<span class="chip">${esc(n)}<button type="button" data-n="${esc(n)}" title="Tirar">×</button></span>`));
     markEmpty();
   };
-  const add = () => { const novos = nfList(inp.value); if(!novos.length) return; hid.value = nfJoin(hid.value + ',' + novos.join(',')); inp.value = ''; draw(); };
+  const add = () => { const novos = L(inp.value); if(!novos.length) return; hid.value = J(hid.value + ',' + novos.join(',')); inp.value = ''; draw(); };
   inp.onkeydown = e => {
     if(['Enter',',',';',' ','Tab'].includes(e.key) && inp.value.trim()){ if(e.key !== 'Tab') e.preventDefault(); add(); }
-    if(e.key === 'Backspace' && !inp.value){ const l = nfList(hid.value); l.pop(); hid.value = l.join(', '); draw(); }
+    if(e.key === 'Backspace' && !inp.value){ const l = L(hid.value); l.pop(); hid.value = l.join(', '); draw(); }
   };
   inp.onblur = add;
   inp.onpaste = () => setTimeout(add, 0);
-  box.onclick = e => { const b = e.target.closest('button[data-n]'); if(b){ hid.value = nfList(hid.value).filter(n => n !== b.dataset.n).join(', '); draw(); } else inp.focus(); };
-  box.addMulti = n => { hid.value = nfJoin(hid.value + ',' + n); draw(); };
+  box.onclick = e => { const b = e.target.closest('button[data-n]'); if(b){ hid.value = L(hid.value).filter(n => n !== b.dataset.n).join(', '); draw(); } else inp.focus(); };
+  box.addMulti = n => { hid.value = J(hid.value + ',' + n); draw(); };
   draw();
 }
 async function addNfXml(files){
   const box = $('#dBody [data-multi=nf]');
   for(const file of files){
     let x; try { x = parseNFe(await file.text()); } catch(e){ toast(`${file.name}: ${typeof e === 'string' ? e : e.message}`, 'bad'); continue; }
-    const cnpjAtual = dig($('#e_cnpj').value);
+    const cnpjAtual = $('#e_cnpj') ? dig($('#e_cnpj').value) : '';
     if(cnpjAtual && x.cnpj && dig(x.cnpj) !== cnpjAtual){ toast(`NF ${x.nf} é de outro cliente (${maskCnpj(x.cnpj)}). Não foi adicionada.`, 'bad'); continue; }
     if(nfList($('#e_nf').value).includes(x.nf)){ toast(`NF ${x.nf} já está neste registro.`, 'bad'); continue; }
     box.addMulti(x.nf);
-    if(!cnpjAtual && x.cnpj) $('#e_cnpj').value = maskCnpj(x.cnpj);
+    if(!cnpjAtual && x.cnpj && $('#e_cnpj')) $('#e_cnpj').value = maskCnpj(x.cnpj);
+    if(S.tab === 'des'){ const ped = (($('#e_origem').value === 'Martins') ? x.pedidoMts : x.pedidoAvacy) || x.pedidoMts || x.pedidoAvacy; if(ped) $('#dBody [data-multi=pedido]').addMulti(ped); }
     if($('#e_cliente') && !$('#e_cliente').value) $('#e_cliente').value = x.cliente || '';
     if(S.tab === 'adi' && x.vNF != null){ const atual = parseNum($('#e_valor_nf').value) || 0; $('#e_valor_nf').value = brNum(atual + x.vNF); }
     if(S.tab === 'adi' && $('#e_cep') && !$('#e_cep').value) $('#e_cep').value = maskCep(x.cep);
@@ -904,6 +910,7 @@ function readForm(){
       case 'transp': case 'vend': o[f.k] = v.toUpperCase() || null; continue;
       case 'date': o[f.k] = v || null; continue;
       case 'multi': o[f.k] = nfJoin(v) || null; continue;
+      case 'multiTxt': o[f.k] = txtJoin(v) || null; continue;
       default: o[f.k] = v || null;
     }
   }
